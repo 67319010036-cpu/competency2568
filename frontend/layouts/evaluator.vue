@@ -49,7 +49,7 @@
     </v-navigation-drawer>
 
     <!-- App Bar -->
-    <v-app-bar app flat color="teal" density="comfortable">
+    <v-app-bar app flat color="transparent" density="comfortable" class="evaluator-app-bar">
       <v-app-bar-nav-icon @click="drawer = !drawer" aria-label="Toggle menu" />
       <v-toolbar-title class="font-weight-bold">
         <v-icon icon="mdi-clipboard-check-outline" class="mr-1" />
@@ -87,7 +87,7 @@
     </v-app-bar>
 
     <!-- Content -->
-    <v-main class="bg-grey-lighten-4">
+    <v-main class="evaluator-main">
       <div class="pa-4 pa-lg-6">
         <slot />
       </div>
@@ -155,4 +155,19 @@ function logout() {
 
 <style scoped>
 .no-underline { text-decoration: none; color: inherit; }
+
+.evaluator-app-bar {
+  background:
+    linear-gradient(90deg, #0f766e 0%, #14b8a6 40%, #22c55e 100%);
+  color: #ecfeff;
+}
+
+.evaluator-main {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.3), transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.24), transparent 55%),
+    linear-gradient(180deg, #022c22 0%, #0f766e 40%, #0b1120 100%);
+  color: #e5e7eb;
+}
 </style>

@@ -19,13 +19,17 @@
 
 <style scoped>
 .login-bg {
-  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
   min-height: 100vh;
   overflow: hidden;
   position: relative;
+  /* พื้นหลังใหม่: gradient แนวนอนโทนฟ้า-เขียวพาสเทล */
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.12), transparent 55%),
+    linear-gradient(120deg, #e0f2fe 0%, #cffafe 45%, #dcfce7 100%);
 }
 
-/* ---------- floating animated blobs ---------- */
+/* ---------- floating animated panels (แบบใหม่) ---------- */
 .floating-shapes {
   position: fixed;
   inset: 0;
@@ -36,47 +40,74 @@
 
 .shape {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.35;
-  animation: float 18s ease-in-out infinite;
+  border-radius: 32px;
+  filter: blur(40px);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  animation: floatPanel 24s ease-in-out infinite;
 }
 
 .shape-1 {
-  width: 400px; height: 400px;
-  background: #7c3aed;
-  top: -10%; left: -5%;
-  animation-delay: 0s;
+  width: 420px;
+  height: 260px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  top: -8%;
+  left: -10%;
+  transform: rotate(-8deg);
 }
+
 .shape-2 {
-  width: 350px; height: 350px;
-  background: #2563eb;
-  top: 50%; right: -8%;
-  animation-delay: -4s;
-}
-.shape-3 {
-  width: 300px; height: 300px;
-  background: #06b6d4;
-  bottom: -5%; left: 30%;
-  animation-delay: -8s;
-}
-.shape-4 {
-  width: 250px; height: 250px;
-  background: #8b5cf6;
-  top: 20%; right: 25%;
-  animation-delay: -12s;
-}
-.shape-5 {
-  width: 200px; height: 200px;
-  background: #ec4899;
-  bottom: 20%; left: 10%;
+  width: 380px;
+  height: 240px;
+  background: linear-gradient(135deg, #34d399, #22c55e);
+  top: 55%;
+  right: -15%;
+  transform: rotate(10deg);
   animation-delay: -6s;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-  25%      { transform: translateY(-30px) translateX(15px) scale(1.05); }
-  50%      { transform: translateY(20px) translateX(-20px) scale(0.95); }
-  75%      { transform: translateY(-15px) translateX(10px) scale(1.02); }
+.shape-3 {
+  width: 320px;
+  height: 220px;
+  background: linear-gradient(135deg, #f97316, #facc15);
+  bottom: -12%;
+  left: 20%;
+  transform: rotate(-16deg);
+  animation-delay: -12s;
+}
+
+.shape-4 {
+  width: 260px;
+  height: 180px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  top: 18%;
+  right: 22%;
+  transform: rotate(18deg);
+  animation-delay: -18s;
+}
+
+.shape-5 {
+  width: 220px;
+  height: 160px;
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  bottom: 18%;
+  left: 8%;
+  transform: rotate(6deg);
+  animation-delay: -3s;
+}
+
+@keyframes floatPanel {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--base-rot, 0deg));
+  }
+  25% {
+    transform: translate3d(18px, -18px, 0) scale(1.03) rotate(calc(var(--base-rot, 0deg) + 2deg));
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0) scale(0.98) rotate(calc(var(--base-rot, 0deg) - 2deg));
+  }
+  75% {
+    transform: translate3d(10px, -10px, 0) scale(1.02) rotate(calc(var(--base-rot, 0deg) + 1deg));
+  }
 }
 </style>

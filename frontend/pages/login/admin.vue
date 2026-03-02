@@ -24,9 +24,9 @@
             density="comfortable"
             :rules="[r => !!r || 'กรอกอีเมล', r => /.+@.+\..+/.test(r) || 'อีเมลไม่ถูกต้อง']"
             prepend-inner-icon="mdi-email-outline"
-            bg-color="rgba(255,255,255,0.05)"
-            color="#a78bfa"
-            base-color="rgba(255,255,255,0.5)"
+            bg-color="rgba(15,23,42,0.6)"
+            color="#f97316"
+            base-color="rgba(248,250,252,0.6)"
             class="custom-field"
             required
           />
@@ -43,9 +43,9 @@
             @click:append-inner="showPw = !showPw"
             prepend-inner-icon="mdi-lock-outline"
             :rules="[r => !!r || 'กรอกรหัสผ่าน']"
-            bg-color="rgba(255,255,255,0.05)"
-            color="#a78bfa"
-            base-color="rgba(255,255,255,0.5)"
+            bg-color="rgba(15,23,42,0.6)"
+            color="#f97316"
+            base-color="rgba(248,250,252,0.6)"
             class="custom-field"
             required
           />
@@ -56,7 +56,7 @@
             v-model="rememberMe"
             label="จดจำฉัน"
             density="compact"
-            color="#a78bfa"
+            color="#f97316"
             hide-details
             class="remember-check"
           />
@@ -167,15 +167,15 @@ const onSubmit = async () => {
 .glass-card {
   width: 100%;
   max-width: 440px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(17, 24, 39, 0.78);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
   border-radius: 24px;
   padding: 2.5rem 2rem 2rem;
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(248, 250, 252, 0.06);
 }
 
 .brand-section { text-align: center; margin-bottom: 1.5rem; }
@@ -185,11 +185,11 @@ const onSubmit = async () => {
   height: 72px;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  background: linear-gradient(135deg, #ef4444, #a855f7);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 24px rgba(124, 58, 237, 0.45);
+  box-shadow: 0 4px 24px rgba(248, 113, 113, 0.6);
   animation: pulse-glow 3s ease-in-out infinite;
 }
 
@@ -197,14 +197,14 @@ const onSubmit = async () => {
   font-family: 'Inter', 'Segoe UI', sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #f9fafb;
   letter-spacing: -0.02em;
   margin-bottom: 0.3rem;
 }
 
 .brand-subtitle {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(249, 250, 251, 0.65);
   font-weight: 400;
 }
 
@@ -212,18 +212,32 @@ const onSubmit = async () => {
   height: 1px;
   margin: 0 auto 1.5rem;
   width: 60%;
-  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.5), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 113, 113, 0.7),
+    rgba(168, 85, 247, 0.7),
+    transparent
+  );
 }
 
 .login-form { display: flex; flex-direction: column; gap: 0.25rem; }
 .input-group { margin-bottom: 0.1rem; }
 
-.custom-field :deep(.v-field) { border-radius: 12px !important; transition: all 0.3s ease; }
-.custom-field :deep(.v-field:hover) { background: rgba(255, 255, 255, 0.08) !important; }
-.custom-field :deep(.v-field--focused) { background: rgba(255, 255, 255, 0.1) !important; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.3); }
-.custom-field :deep(.v-label) { color: rgba(255, 255, 255, 0.55) !important; }
-.custom-field :deep(.v-field__input) { color: #fff !important; }
-.custom-field :deep(.v-icon) { color: rgba(167, 139, 250, 0.7) !important; }
+.custom-field :deep(.v-field) {
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+}
+.custom-field :deep(.v-field:hover) {
+  background: rgba(15, 23, 42, 0.9) !important;
+}
+.custom-field :deep(.v-field--focused) {
+  background: rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.45);
+}
+.custom-field :deep(.v-label) { color: rgba(249, 250, 251, 0.65) !important; }
+.custom-field :deep(.v-field__input) { color: #f9fafb !important; }
+.custom-field :deep(.v-icon) { color: rgba(248, 113, 113, 0.8) !important; }
 
 .options-row {
   display: flex;
@@ -233,35 +247,43 @@ const onSubmit = async () => {
   margin-top: -0.25rem;
 }
 
-.remember-check :deep(.v-label) { color: rgba(255, 255, 255, 0.6) !important; font-size: 0.85rem; }
+.remember-check :deep(.v-label) {
+  color: rgba(249, 250, 251, 0.7) !important;
+  font-size: 0.85rem;
+}
 
 .back-link {
   font-size: 0.83rem;
-  color: #a78bfa;
+  color: #fb7185;
   text-decoration: none;
   display: flex;
   align-items: center;
   transition: color 0.2s;
 }
-.back-link:hover { color: #c4b5fd; }
+.back-link:hover { color: #fecaca; }
 
 .error-alert { border-radius: 12px !important; }
 
 .submit-btn {
-  background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+  background: linear-gradient(135deg, #ef4444, #a855f7) !important;
   color: #fff !important;
   font-weight: 600;
   font-size: 1rem;
   letter-spacing: 0.04em;
   text-transform: none;
   height: 50px !important;
-  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+  box-shadow: 0 6px 28px rgba(248, 113, 113, 0.55);
   transition: all 0.3s ease;
 }
-.submit-btn:hover { box-shadow: 0 6px 28px rgba(124, 58, 237, 0.55); transform: translateY(-1px); }
+.submit-btn:hover { transform: translateY(-1px); }
 .submit-btn:active { transform: translateY(0); }
 
-.footer-text { text-align: center; margin-top: 1.5rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.3); }
+.footer-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.7);
+}
 
 .fade-in { animation: fadeSlideUp 0.7s ease-out; }
 
@@ -271,7 +293,7 @@ const onSubmit = async () => {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 4px 24px rgba(124, 58, 237, 0.45); }
-  50%      { box-shadow: 0 4px 36px rgba(124, 58, 237, 0.7); }
+  0%, 100% { box-shadow: 0 4px 24px rgba(248, 113, 113, 0.6); }
+  50%      { box-shadow: 0 4px 40px rgba(248, 113, 113, 0.9); }
 }
 </style>

@@ -71,15 +71,15 @@ definePageMeta({ layout: 'auth-login', ssr: false })
 .glass-card {
   width: 100%;
   max-width: 480px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  padding: 2.5rem 2rem 2rem;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  border-radius: 28px;
+  padding: 2.75rem 2.25rem 2.25rem;
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 18px 45px rgba(15, 23, 42, 0.8),
+    inset 0 1px 0 rgba(248, 250, 252, 0.08);
 }
 
 /* brand */
@@ -89,16 +89,31 @@ definePageMeta({ layout: 'auth-login', ssr: false })
 }
 
 .logo-circle {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 1.25rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(248, 250, 252, 0.9), transparent 55%),
+    conic-gradient(from 210deg, #38bdf8, #6366f1, #a855f7, #22c55e, #38bdf8);
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 24px rgba(124, 58, 237, 0.45);
-  animation: pulse-glow 3s ease-in-out infinite;
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.85),
+    0 0 0 1px rgba(15, 23, 42, 0.8);
+}
+
+.logo-circle :deep(.v-icon) {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #1d2837, #020617);
+  box-shadow:
+    0 10px 25px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(148, 163, 184, 0.6),
+    0 0 0 10px rgba(15, 23, 42, 0.9);
 }
 
 .brand-title {
@@ -112,7 +127,7 @@ definePageMeta({ layout: 'auth-login', ssr: false })
 
 .brand-subtitle {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(226, 232, 240, 0.75);
   font-weight: 400;
 }
 
@@ -120,7 +135,14 @@ definePageMeta({ layout: 'auth-login', ssr: false })
   height: 1px;
   margin: 0 auto 1.5rem;
   width: 60%;
-  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.5), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.2),
+    rgba(167, 139, 250, 0.75),
+    rgba(45, 212, 191, 0.5),
+    transparent
+  );
 }
 
 /* role cards */
@@ -136,17 +158,43 @@ definePageMeta({ layout: 'auth-login', ssr: false })
   gap: 1rem;
   padding: 1rem 1.25rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.6);
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .role-card:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateX(4px);
+  transform: translateX(4px) translateY(-1px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.75);
+}
+
+.role-card.role-admin {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.16), rgba(168, 85, 247, 0.18));
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.role-card.role-admin:hover {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.32), rgba(168, 85, 247, 0.36));
+}
+
+.role-card.role-evaluator {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.18));
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.role-card.role-evaluator:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(37, 99, 235, 0.36));
+}
+
+.role-card.role-evaluatee {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(34, 197, 94, 0.18));
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.role-card.role-evaluatee:hover {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.32), rgba(34, 197, 94, 0.36));
 }
 
 .role-card:hover .role-arrow {
@@ -194,7 +242,7 @@ definePageMeta({ layout: 'auth-login', ssr: false })
 
 .role-desc {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(148, 163, 184, 0.9);
   margin-top: 0.15rem;
 }
 

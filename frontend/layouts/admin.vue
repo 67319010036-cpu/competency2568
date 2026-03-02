@@ -49,7 +49,7 @@
     </v-navigation-drawer>
 
     <!-- App Bar -->
-    <v-app-bar app flat color="primary" density="comfortable">
+    <v-app-bar app flat color="transparent" density="comfortable" class="admin-app-bar">
       <v-app-bar-nav-icon @click="drawer = !drawer" aria-label="Toggle menu" />
       <v-toolbar-title class="font-weight-bold">
         <v-icon icon="mdi-shield-crown-outline" class="mr-1" />
@@ -87,7 +87,7 @@
     </v-app-bar>
 
     <!-- Content -->
-    <v-main class="bg-grey-lighten-4">
+    <v-main class="admin-main">
       <div class="pa-4 pa-lg-6">
         <slot />
       </div>
@@ -170,4 +170,19 @@ function logout() {
 
 <style scoped>
 .no-underline { text-decoration: none; color: inherit; }
+
+.admin-app-bar {
+  background:
+    linear-gradient(90deg, #1d4ed8 0%, #3b82f6 40%, #6366f1 100%);
+  color: #f9fafb;
+}
+
+.admin-main {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.28), transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #1d4ed8 40%, #1e293b 100%);
+  color: #e5e7eb;
+}
 </style>

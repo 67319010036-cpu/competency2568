@@ -49,7 +49,7 @@
     </v-navigation-drawer>
 
     <!-- App Bar -->
-    <v-app-bar app flat color="indigo" density="comfortable">
+    <v-app-bar app flat color="transparent" density="comfortable" class="evaluatee-app-bar">
       <v-app-bar-nav-icon @click="drawer = !drawer" aria-label="Toggle menu" />
       <v-toolbar-title class="font-weight-bold">
         <v-icon icon="mdi-account-school-outline" class="mr-1" />
@@ -89,7 +89,7 @@
     </v-app-bar>
 
     <!-- Content -->
-    <v-main class="bg-grey-lighten-4">
+    <v-main class="evaluatee-main">
       <div class="pa-4 pa-lg-6">
         <slot />
       </div>
@@ -157,4 +157,19 @@ function logout() {
 
 <style scoped>
 .no-underline { text-decoration: none; color: inherit; }
+
+.evaluatee-app-bar {
+  background:
+    linear-gradient(90deg, #4f46e5 0%, #6366f1 40%, #0ea5e9 100%);
+  color: #f9fafb;
+}
+
+.evaluatee-main {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(129, 140, 248, 0.32), transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.26), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #1d214f 40%, #064e3b 100%);
+  color: #e5e7eb;
+}
 </style>

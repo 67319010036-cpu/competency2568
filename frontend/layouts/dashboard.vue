@@ -92,7 +92,7 @@
     </v-app-bar>
 
     <!-- Content -->
-    <v-main class="bg-gray-50">
+    <v-main class="app-gradient">
       <div class="p-4 lg:p-6">
         <slot />
       </div>
@@ -171,5 +171,9 @@ function logout () {
   text-transform: uppercase;
 }
 
+.app-gradient {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #ecfeff 100%);
+}
 </style>
 <!-- layouts/dashboard.vue -->

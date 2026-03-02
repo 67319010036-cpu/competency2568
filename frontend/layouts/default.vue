@@ -51,7 +51,7 @@ onMounted(() => {
       </v-list>
     </v-navigation-drawer>
 
-    <v-main>
+    <v-main class="app-gradient">
       <v-container fluid class="py-6">
         <slot />
       </v-container>
@@ -59,3 +59,10 @@ onMounted(() => {
     </v-main>
   </v-app>
 </template>
+
+<style scoped>
+.app-gradient {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #ecfeff 100%);
+}
+</style>
